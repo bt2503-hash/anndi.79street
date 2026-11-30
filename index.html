@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211914">
+  <meta name="description" content="ann.di.studio — комп’ютерна вишивка та вироби зі шкіри. Речі з характером, створені з увагою до деталей.">
+  <title>ann.di.studio — комп’ютерна вишивка та вироби зі шкіри</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="announcement">
+    <span data-i18n="shipping"></span>
+    <div class="language"><button class="lang" data-lang="uk">UA</button><span>·</span><button class="lang" data-lang="en">EN</button></div>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#home" aria-label="ann.di.studio">
+      <img class="brand-mark" src="assets/logo.png" alt="" width="44" height="44">
+      <span><b>ann.di.studio</b><small>embroidery &amp; leather craft</small></span>
+    </a>
+    <button class="menu-toggle" id="burger" data-aria="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" data-i18n="navHome"></a><a href="#about" data-i18n="navAbout"></a><a href="#services" data-i18n="navServices"></a>
+      <a href="#shop" data-i18n="navShop"></a><a href="#works" data-i18n="navWorks"></a><a href="#contacts" data-i18n="navContact"></a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="accountBtn" data-aria="account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg><i id="accountDot" hidden>●</i></button>
+      <button class="icon-btn" id="searchBtn" data-aria="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button class="icon-btn" id="favBtn" data-aria="wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="favCount" hidden>0</i></button>
+      <button class="icon-btn" id="cartBtn" data-aria="cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="cartCount" hidden>0</i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1 data-i18n-html="heroTitle"></h1>
+        <p class="hero-copy" data-i18n-html="heroText"></p>
+        <div class="hero-buttons"><a class="btn btn-gold" href="#shop" data-i18n="shopNow"></a><a class="btn btn-outline" href="#about" data-i18n="learnMore"></a></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading"><span></span><h2 data-i18n="ourDirections"></h2><span></span></div>
+      <div class="direction-grid">
+        <a class="direction-card embroidery" href="#shop" data-category="embroidery"><div class="direction-overlay"></div><div class="direction-content"><h3 data-i18n="embroidery"></h3><p data-i18n="embroideryDesc"></p><span class="text-link" data-i18n="viewCatalog"></span></div></a>
+        <a class="direction-card leather" href="#contact"><div class="direction-overlay"></div><div class="direction-content"><h3 data-i18n="leather"></h3><p data-i18n="leatherDesc"></p><span class="text-link" data-i18n="orderLeather"></span></div></a>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-copy"><h2 data-i18n-html="aboutTitle"></h2><p data-i18n-html="aboutText"></p><a class="btn btn-dark" href="#works" data-i18n="ourWorks"></a></div>
+      <div class="about-image" id="aboutImage" role="img" aria-label="ann.di.studio"></div>
+      <div class="values"><div><b>◇</b><span data-i18n="quality"></span></div><div><b>⚙</b><span data-i18n="equipment"></span></div><div><b>♡</b><span data-i18n="individual"></span></div><div><b>✓</b><span data-i18n="detail"></span></div></div>
+    </section>
+
+    <section class="custom-banner">
+      <div><h2 data-i18n="customTitle"></h2><p data-i18n="customText"></p></div>
+      <a class="btn btn-gold" href="#contact" data-i18n="orderCustom"></a>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="shop-top"><div><h2 data-i18n="shopTitle"></h2><p data-i18n="shopSubtitle"></p></div><a class="text-link dark-link" href="#catalog" data-i18n="allProducts"></a></div>
+      <div class="catalog" id="catalog">
+        <aside class="filters">
+          <h3 data-i18n="categories"></h3>
+          <div id="cats"></div>
+          <hr>
+          <h3 data-i18n="filter"></h3>
+          <label class="filter-label" for="priceRange"><span data-i18n="price"></span> <b id="priceValue"></b></label>
+          <input id="priceRange" type="range" min="300" max="5000" step="100" value="5000">
+          <div class="filter-colors"><p data-i18n="color"></p><div id="swatches"></div></div>
+          <label class="check"><input type="checkbox" id="stockOnly"><span data-i18n="inStock"></span></label>
+          <button class="reset" id="resetFilters" data-i18n="reset"></button>
+        </aside>
+        <div class="products-area">
+          <input class="search-input" id="search" type="search" data-ph="searchPh" aria-label="Search">
+          <div class="products-toolbar"><span id="count"></span><label><span data-i18n="sort"></span><select id="sort"><option value="featured" data-i18n="sortFeatured"></option><option value="low" data-i18n="sortLow"></option><option value="high" data-i18n="sortHigh"></option></select></label></div>
+          <div class="product-grid" id="grid"></div>
+          <p class="no-results" id="empty" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gift-banner"><div><h2 data-i18n="giftTitle"></h2><p data-i18n="giftText"></p><a href="#shop" class="btn btn-outline" data-i18n="chooseGift"></a></div></section>
+
+    <section class="section works" id="works">
+      <div class="shop-top"><div><h2 data-i18n-html="worksTitle"></h2></div><p data-i18n-html="worksText"></p></div>
+      <div class="work-grid" id="gallery"></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div><h2 data-i18n="contactTitle"></h2><p data-i18n="contactText"></p></div>
+      <form id="contactForm" class="contact-form">
+        <input name="name" required maxlength="120" data-ph="fName" aria-label="Name">
+        <input name="email" type="email" required maxlength="200" placeholder="Email" aria-label="Email">
+        <textarea name="message" rows="3" required maxlength="4000" data-ph="fMsg" aria-label="Message"></textarea>
+        <button class="btn btn-gold" data-i18n="sendRequest"></button>
+        <p class="form-note" id="contactNote" role="status"></p>
+      </form>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+      <div class="contacts-head"><h2 data-i18n="contactsTitle"></h2><p data-i18n="contactsText"></p></div>
+      <div class="contact-cards" id="contactCards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="#home"><img class="brand-mark" src="assets/logo.png" alt="" width="44" height="44"><span><b>ann.di.studio</b><small>embroidery &amp; leather craft</small></span></a>
+      <div><h4 data-i18n="information"></h4><a href="#about" data-i18n="navAbout"></a><a href="#shop" data-i18n="navShop"></a><a href="#works" data-i18n="navWorks"></a></div>
+      <div><h4 data-i18n="help"></h4><a href="#contact" data-i18n="delivery"></a><a href="#contact" data-i18n="returns"></a><a href="#contacts" data-i18n="contacts"></a></div>
+      <div><h4 data-i18n="follow"></h4><p data-i18n="socialText"></p><div class="socials"><a id="igLink" href="https://www.instagram.com/ann.di.studio" target="_blank" rel="noopener" aria-label="Instagram">ig</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> ann.di.studio. <span data-i18n="rights"></span></span><span><a href="admin.html" data-i18n="admin"></a> · Made with care ♡</span></div>
+  </footer>
+
+  <div class="overlay" id="scrim"></div>
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head"><h2 id="cartTitle" data-i18n="yourCart"></h2><button class="close" data-close aria-label="Close">×</button></div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="cart-total">
+      <div><span data-i18n="total"></span><b id="cartTotal"></b></div>
+      <button class="btn btn-dark full" id="checkoutBtn" data-i18n="checkout"></button>
+      <p class="ship-progress" id="shipMsg" aria-live="polite"></p>
+      <small data-i18n="checkoutNote"></small>
+    </div>
+  </aside>
+  <aside class="drawer" id="favDrawer" role="dialog" aria-modal="true" aria-labelledby="favTitle">
+    <div class="drawer-head"><h2 id="favTitle" data-i18n="wishlist"></h2><button class="close" data-close aria-label="Close">×</button></div>
+    <div class="drawer-items" id="favItems"></div>
+  </aside>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true"><div class="modal-card pm-card"><button class="close modal-close" data-close aria-label="Close">×</button><div id="productBody"></div></div></div>
+  <div class="modal" id="accountModal" role="dialog" aria-modal="true"><div class="modal-card account-card"><button class="close modal-close" data-close aria-label="Close">×</button><div id="accountBody"></div></div></div>
+  <section class="checkout" id="checkoutPage" hidden role="dialog" aria-modal="true"></section>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script><script src="np-config.js"></script>
+  <script src="js/data.js"></script><script src="js/util.js"></script><script src="js/i18n.js"></script>
+  <script src="js/api.js"></script><script src="js/np.js"></script><script src="js/shop.js"></script><script src="js/checkout.js"></script><script src="js/account.js"></script>
+</body>
+</html>
